@@ -9,12 +9,18 @@ variable (P Q R : Prop)
 
 theorem doubleneg_intro :
     P → ¬ ¬ P  := by
-    intro hP
-    intro hnP
+    intro hp
+    intro hnp
+    apply hnp hp
+
 
 theorem doubleneg_elim :
     ¬ ¬ P → P  := by
-  sorry
+    intro hnnP
+    by_cases hnP: P
+      exact P
+
+
 
 theorem doubleneg_law :
     ¬ ¬ P ↔ P  := by
@@ -27,11 +33,21 @@ theorem doubleneg_law :
 
 theorem disj_comm :
     (P ∨ Q) → (Q ∨ P)  := by
-  sorry
+    intro hpq
+    rcases hpq with (hp | hq)
+    right
+    exact hp
+    left
+    exact hq
+
 
 theorem conj_comm :
     (P ∧ Q) → (Q ∧ P)  := by
-  sorry
+    intro hpq
+    rcases hpq with ⟨hp , hq⟩
+    constructor
+    exact hq
+    exact hp
 
 
 ------------------------------------------------
