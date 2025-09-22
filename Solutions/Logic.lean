@@ -16,15 +16,22 @@ theorem doubleneg_intro :
 
 theorem doubleneg_elim :
     ¬ ¬ P → P  := by
-    intro hnnP
-    by_cases hnP: P
-      exact P
-
+    intro hnnp
+    by_cases h : P
+    exact h
+    contradiction
 
 
 theorem doubleneg_law :
     ¬ ¬ P ↔ P  := by
-  sorry
+  constructor
+  intro hnnp
+  by_cases h : P
+  exact h
+  contradiction
+  intro hp
+  intro hnp
+  apply hnp hp
 
 
 ------------------------------------------------
@@ -56,11 +63,20 @@ theorem conj_comm :
 
 theorem impl_as_disj_converse :
     (¬ P ∨ Q) → (P → Q)  := by
-  sorry
+    intro h1
+    intro hp
+    rcases h1 with (hnp | hq)
+    contradiction
+    exact hq
+
 
 theorem disj_as_impl :
     (P ∨ Q) → (¬ P → Q)  := by
-  sorry
+    intro hpq
+    intro hnp
+    rcases hpq with (hp | hq)
+    contradiction
+    exact hq
 
 
 ------------------------------------------------
@@ -69,15 +85,41 @@ theorem disj_as_impl :
 
 theorem impl_as_contrapositive :
     (P → Q) → (¬ Q → ¬ P)  := by
-  sorry
+    intro hpq
+    by_cases hp : P
+    have hq : Q := hpq hp
+    intro hnq
+    contradiction
+    intro hnp
+    exact hp
+
+
 
 theorem impl_as_contrapositive_converse :
     (¬ Q → ¬ P) → (P → Q)  := by
-  sorry
+    intro hnqnp
+    by_cases hq : Q
+    intro hp
+    exact hq
+    intro hpp
+    have np : ¬ P := hnqnp hq
+    contradiction
+
 
 theorem contrapositive_law :
     (P → Q) ↔ (¬ Q → ¬ P)  := by
-  sorry
+    constructor
+    intro hpq
+    intro hnq
+    intro hp
+    have hq : Q := hpq hp
+    contradiction
+    intro hnqnp
+    intro hp'
+    by_cases hq' : Q
+    exact hq'
+    have hnp : ¬ P := hnqnp hq'
+    contradiction
 
 
 ------------------------------------------------
